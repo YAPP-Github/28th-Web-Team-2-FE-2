@@ -17,20 +17,3 @@ next-env.d.ts
 # Claude Code 서브에이전트 런타임 메모리 (런타임 생성물 — 커밋 X)
 .claude/agent-memory/
 **/.claude/agent-memory/
-
-# Claude Code 로컬 전용 설정 (팀 공유 정책이 아님 — 커밋 X)
-.claude/settings.local.json
-
-# 구 apps/web/.gitignore에서 흡수 (루트 단일 프로젝트로 통합)
-*.pem
-.pnp
-.pnp.*
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# 디자이너 피드백 산출물 — 레포에 커밋하지 않는다 (conventions #12)
-GUI피드백.md
-컴포넌트피드백.md
-plan.md

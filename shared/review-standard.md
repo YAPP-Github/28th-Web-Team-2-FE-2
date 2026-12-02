@@ -1,6 +1,6 @@
 # 리뷰 기준 (단일 진실 소스 · 도구 무관)
 
-> code-reviewer 가 따른다 (구 design-reviewer를 흡수해 디자인 정합도 겸한다). 팀 전원·모든 도구가 **같은 잣대 + 같은 출력 형식**.
+> code-reviewer / design-reviewer 가 따른다. 팀 전원·모든 도구가 **같은 잣대 + 같은 출력 형식**.
 > **main 직접 푸시 체제라 리뷰가 유일한 게이트다 — 푸시 전 1회 필수** (`git-flow.md`).
 
 ## 출력 형식 (고정 템플릿 — 그대로 사용)
@@ -28,7 +28,7 @@
 
 **코드 공통 (전신 유지)**
 - `any` 타입 (conventions #1)
-- barrel export (#2 — 예외 없음. 단일 루트 통합으로 패키지 진입점 예외 소멸)
+- barrel export (#2 — design-system 공개 진입점 1개는 예외)
 - 모바일 퍼스트 위반 (#3)
 - React hooks 순서 (#8)
 - **로딩 / 에러 / 빈 상태 3종** 처리 누락 (가장 자주 빠짐)
@@ -44,30 +44,6 @@
 - **서버 전용 모듈의 클라 import** (`server-only` 패키지로 가드 권장)
 - 수동 `memo`/`useMemo`/`useCallback` 남발 — React Compiler 켜져 있음, 근거 없으면 flag
 
-**외부 BE 연동 (marketgo — 2026-08-18 신설)**
-- **스펙을 안 읽고 지어낸 필드·엔드포인트** — 라이브 `/v3/api-docs`에 없는 경로/필드가 코드에 등장 = 🔴. 리뷰 시 실제 스펙과 대조한다
-- **공통 envelope 가정** — 모든 응답을 하나의 `{code,message,data}`로 unwrap하는 유틸 = 🔴 (이 백엔드는 감싼 것·안 감싼 것·최상위 배열이 섞여 있다)
-- **에러 body를 믿고 파싱** — 스펙이 4xx/5xx에 성공 스키마를 재사용해 형식 미상. status 기반 분기가 아니면 🟡
-- **`regionId`류 앞자리 0 있는 코드값을 number로** 취급 (`"0111010100"` 유실) = 🔴
-- accessToken이 클라 쪽에 등장 / base URL이 `NEXT_PUBLIC_` = 🔴
-- 스펙 `servers[0].url`의 `http://`를 그대로 박음 → https로 (🟡)
-
-**커밋 분해 (2026-08-18 신설)**
-- 커밋 하나에 여러 사실이 섞임(메시지에 "및/그리고") → 🟡 더 쪼개기 권고
-- 이름 변경의 정의와 호출부가 다른 커밋 / `pnpm gen:codex` 생성물이 원본과 다른 커밋 → 🟡 (`git-commit` §2 예외)
-- 커밋 수를 늘리려는 무관한 정리·오타 분할 → 🟡 (conventions #4)
-
-**인증·세션 (2026-08-18 신설 — 실제로 사고가 났던 항목들)**
-- **`revalidateTag(tag, '문자열프로필')`** — Next 16에서 프로필을 넘기면 만료가 미래로 밀려 **즉시 무효화가 안 된다**. `{ expire: 0 }`(또는 Server Action이면 `updateTag`)이 아니면 🔴 (`data-fetching`)
-- **인증 실패와 통신 실패를 뭉쳐서 처리** — 5xx·타임아웃에 세션 쿠키를 지우면 서버 장애가 전원 재로그인으로 번진다 = 🔴
-- **세션 종료 시 요청 쿠키를 안 지움** — 응답 쿠키만 지우면 이번 렌더 RSC가 죽은 토큰을 읽는다 = 🟡
-- **토큰이 응답 본문·로그에 등장** = 🔴. BFF는 `{ ok: true }`만 돌려준다
-- **프론트에서 JWT 서명 검증 시도** = 🔴 (비밀키가 프론트로 넘어온다). `exp` 디코드만 허용
-- **Edge에서 import되는 파일(`auth/tokens.ts`)에 `server-only`나 무거운 의존** = 🟡
-- **개인화 필드(`isLiked` 등)가 든 응답에 공유 캐시** = 🔴. `security` 선언이 없어도 개인화일 수 있다
-- **`app/` 안에 `error.ts` 이름의 파일** — 비공개 폴더 안이어도 Next가 에러 바운더리로 보고 빌드를 세운다 = 🔴
-- **`middleware.ts`** — Next 16에서 `proxy.ts`로 개명됐다 = 🟡
-
 **접근성 (WCAG 2.2 AA — 신설)**
 - 인터랙티브 요소의 키보드 접근·포커스 가시성
 - 이미지 `alt` / 아이콘 버튼 `aria-label`
@@ -78,11 +54,6 @@
 - 토큰 화이트리스트 밖 raw 값·arbitrary value(`[13px]`) — `figma-bridge` 참조
 - **예외: 와이어프레임/초안 산출물은 디자인 토큰 검사 면제**(코드 규칙은 적용)
 - 새 공통 컴포넌트에 `/playground` 스토리 누락
-- **🔴 Figma를 MCP가 아닌 경로로 접근** (`figma-bridge` §0-0) — `api.figma.com`·`FIGMA_TOKEN`/`FIGMA_PAT`·figma 대상 `curl`/`fetch`/`WebFetch`. 값 신뢰성이 깨지고 시크릿 규칙(#7) 위반이라 즉시 Critical
-- **토큰 sync 회귀 3종** — `@theme static`이 `@theme`로 되돌아갔는지 / 값은 바뀌고 `/playground` 라벨은 그대로인지 / **sync 전후로 대비가 나빠졌는지**(매핑 오류 신호. Figma 원본이 원래 미달인 건은 flag 대상 아님 — `design-feedback` §2관문)
-
-**프로토타입 보호**
-- **🔴 `app/prototype/*` 삭제·대규모 개편** — 구조 유지 대상이다. 요청에 없는 프로토타입 제거·재구성은 Critical
 
 ## 완료 증명 (Verification — "됐다"는 말이 아니라 증거)
 
@@ -107,7 +78,3 @@
 - `"use client"` → 각 파일에 인터랙션(핸들러·훅) 실재하는지 확인
 - `NEXT_PUBLIC_` → 비밀값 아닌지 확인
 - `fetch\(` (app/ 내) → `next:` 옵션 or `no-store` 명시 확인
-- `revalidateTag\([^,)]*\)` → 1인자 호출(deprecated) / `revalidateTag\(.*['"](max|days|hours)['"]` → 즉시 무효화 아님 (🔴)
-- `cookies\(\)` → 그 라우트가 동적으로 전환됨을 인지했는지 (공통 셸이면 앱 전체가 캐시를 잃는다)
-- `https?://api\.marketgo\.kro\.kr` (app/ 내 하드코딩) → base URL 상수·env로
-- `api\.figma\.com` / `FIGMA_TOKEN|FIGMA_PAT|figma.*token` → Figma REST 우회 (🔴)
