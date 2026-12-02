@@ -1,0 +1,46 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="translate(8.48 10.76)">
+<g id="Group 2085673292">
+<g id="Vector 22917">
+<path d="M9.94502 3.84718L12.2593 0.519452C12.4856 0.19403 12.8569 0 13.2533 0C13.922 0 14.464 0.542066 14.464 1.21074V21.2461C14.464 24.2587 12.0839 26.7452 9.07548 26.9033C6.05032 26.8089 0 24.8927 0 17.9828C0 11.9861 4.55672 7.75969 7.73844 5.8218C8.59042 5.30288 9.37544 4.66616 9.94502 3.84718Z" fill="url(#paint0_linear_0_124)"/>
+</g>
+<g id="Vector 22920">
+<path d="M21.1017 3.84729L18.7874 0.519564C18.5611 0.194141 18.1898 0.000111417 17.7934 0.000111417C17.1247 0.000111417 16.5827 0.542178 16.5827 1.21085V21.2462C16.5827 24.2588 18.9629 26.7453 21.9713 26.9034C24.9964 26.8091 31.0467 24.8928 31.0467 17.9829C31.0467 11.9862 26.49 7.7598 23.3083 5.82191C22.4563 5.30299 21.6713 4.66628 21.1017 3.84729Z" fill="url(#paint1_linear_0_124)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_124" x1="7.23202" y1="0" x2="7.23202" y2="26.9033" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FDE7C4"/>
+<stop offset="1" stop-color="#D5A75F"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_124" x1="23.8147" y1="0.000111417" x2="23.8147" y2="26.9034" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FDE7C4"/>
+<stop offset="1" stop-color="#D5A75F"/>
+</linearGradient>
+</defs>
+</g><g transform="translate(14.27 8)">
+<g id="Group 2085673293">
+<rect id="Rectangle 346796499" x="6.67228" y="1.19808" width="6.11637" height="11.6109" fill="#F4EFE1"/>
+<path id="Rectangle 346796500" d="M5.72136 8.57847C6.28932 6.87674 7.8822 5.72912 9.67621 5.72912C11.5224 5.72912 13.1487 6.94322 13.6735 8.71321L14.0109 9.85107C14.3834 11.1073 14.9342 12.3037 15.6465 13.4035C17.9429 16.9495 19.0353 21.1413 18.7617 25.3571L18.684 26.5537C18.4852 29.617 15.9425 32 12.8728 32H6.28194C3.2281 32 0.698666 29.6294 0.500866 26.582L0.433824 25.5491C0.152223 21.2106 1.28836 16.8981 3.67102 13.2615C4.33054 12.2549 4.85732 11.1673 5.23831 10.0258L5.72136 8.57847Z" fill="url(#paint0_linear_0_138)"/>
+<ellipse id="Ellipse 8874" cx="9.73046" cy="1.19801" rx="3.05818" ry="1.19801" fill="url(#paint1_linear_0_138)"/>
+<path id="Vector 22918" d="M5.66024 8.77905C6.00688 7.56279 6.56134 6.02981 6.6723 5.44583L7.08933 7.71137C6.25528 8.41935 5.29021 10.0774 5.66024 8.77905Z" fill="#F4EFE1"/>
+<path id="Vector 22919" d="M13.6533 8.58477C13.1359 6.8576 12.8321 5.93776 12.785 5.44867L12.2925 7.71163C13.1265 8.41961 14.0161 9.79612 13.6533 8.58477Z" fill="#F4EFE1"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_138" x1="9.59152" y1="5.72912" x2="9.59152" y2="32" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F5F0E3"/>
+<stop offset="1" stop-color="#F6DFA9"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_138" x1="9.73046" y1="0" x2="9.73046" y2="2.39601" gradientUnits="userSpaceOnUse">
+<stop offset="0.283654" stop-color="#F4D8AC"/>
+<stop offset="1" stop-color="#EFC37E"/>
+</linearGradient>
+</defs>
+</g><g transform="translate(21.97 8.65)">
+<ellipse id="Ellipse 8875" cx="2.02511" cy="0.546893" rx="2.02511" ry="0.546893" fill="url(#paint0_linear_0_76)"/>
+<defs>
+<linearGradient id="paint0_linear_0_76" x1="2.02511" y1="0" x2="2.02511" y2="1.09379" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F6D29A"/>
+<stop offset="1" stop-color="#E7BD7C"/>
+</linearGradient>
+</defs>
+</g></svg>

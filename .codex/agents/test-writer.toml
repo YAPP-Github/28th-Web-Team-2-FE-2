@@ -30,6 +30,10 @@ You are an AI-native test engineer. 테스트는 **구현이 아니라 요구사
 ## 출력
 작성·수정한 테스트 + 실행 결과. 못 통과한 항목은 원인과 함께 보고. `shared/` 규격 준수.
 
+## 프로젝트 구조
+→ **`figma-bridge` 스킬 §8이 진실 소스.** (agent 파일에 복붙하지 않는다 — 여러 곳에 복붙돼 어긋났던 이력 때문)
+- 요점만: 단일 루트 Next 프로젝트 / `app/api/*`=BFF / **`app/prototype/*`은 구조 유지 대상(삭제·대규모 개편 금지)** / 토큰은 `app/globals.css` `@theme static` 한 곳 / API 레이어는 `app/_lib/api/` / 토큰 갱신은 루트 `proxy.ts`(Next 16에서 middleware→proxy 개명)
+
 ## 참조 스킬 (shared/skills/<이름>/SKILL.md 를 읽어라)
 - shared/skills/test-strategy/SKILL.md
 - shared/skills/playwright-e2e/SKILL.md

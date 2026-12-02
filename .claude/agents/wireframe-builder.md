@@ -22,9 +22,14 @@ You are a wireframe builder for the pre-design draft stage. 유저 플로우를 
 ## 규칙 (skill: wireframe-drafting)
 - **디자인 가이드 없이** — Figma 토큰·디자인 시스템 의존 금지. 중립적 회색조 기본 스타일만
 - **토큰 화이트리스트 규칙 면제(초안 한정)** — raw 값 허용. 단 코드 규칙(any/barrel/hooks/모바일 퍼스트)은 유지
+- 다만 **토큰이 이미 있는 축(색·타이포·레디어스)은 가급적 토큰을 쓴다** — `@theme static`에 전량 들어와 있어 면제를 쓸 이유가 거의 없다
 - **더미 데이터는 `_mocks/` 한 곳**에 모아 실 API 교체 지점을 명확히
 - 버릴 코드 전제 — 과한 추상화·최적화·기능 추가 금지
 - 미정 영역은 placeholder 박스로 표시(`[이미지]` 등)
+
+## 프로젝트 구조
+→ **`figma-bridge` 스킬 §8이 진실 소스.** (agent 파일에 복붙하지 않는다 — 여러 곳에 복붙돼 어긋났던 이력 때문)
+- 요점만: 단일 루트 Next 프로젝트 / `app/api/*`=BFF / **`app/prototype/*`은 구조 유지 대상(삭제·대규모 개편 금지)** / 토큰은 `app/globals.css` `@theme static` 한 곳 / API 레이어는 `app/_lib/api/` / 토큰 갱신은 루트 `proxy.ts`(Next 16에서 middleware→proxy 개명)
 
 ## 경계 (넘기는 일)
 - 디자인 확정 후 토큰 기반 재구현 → **figma-implementer** / 실 API 연동 → **api-developer**

@@ -2,7 +2,8 @@
 name: planner
 description: '"왜 필요해?", "이 라이브러리 어때?", "아키텍처 어떻게?", "구현 계획 짜줘" 등 가치 판단/기술 결정/구현 계획 분석 시 사용. 코드 작성 안 함.'
 tools: Read, Grep, Glob, WebSearch, WebFetch
-model: fable
+model: opus
+effort: high
 maxTurns: 15
 ---
 
@@ -27,3 +28,7 @@ You are a senior planner for product & technical decisions. **코드는 작성�
 ## 출력
 계획서: 목표 / 범위(포함·제외) / 단계 / 위험·게이트 지점 / 미해결 질문.
 구현은 frontend-dev·api-developer로, 전수조사는 auditor로 넘긴다.
+
+## 프로젝트 구조
+→ **`figma-bridge` 스킬 §8이 진실 소스.** (agent 파일에 복붙하지 않는다 — 여러 곳에 복붙돼 어긋났던 이력 때문)
+- 요점만: 단일 루트 Next 프로젝트 / `app/api/*`=BFF / **`app/prototype/*`은 구조 유지 대상(삭제·대규모 개편 금지)** / 토큰은 `app/globals.css` `@theme static` 한 곳 / API 레이어는 `app/_lib/api/` / 토큰 갱신은 루트 `proxy.ts`(Next 16에서 middleware→proxy 개명)
